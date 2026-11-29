@@ -1,0 +1,45 @@
+#title Gravity Sparrow MSX / BOSS BGM
+
+#voice mbTop   = @{ayTone} @vol{15,15,14,14,14,13,13,13,13,13,13,13,13,12,12,12,12,12,12,12,12,11,11,11,11,11,11,11,11,10} @pitch{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,12,6,0,-6,-12,-6,0} @loop{pitch 18}
+#voice mbHat   = @ay{ mix{n, tn, t} np{1} }
+#voice mbIn    = @{mbHat} @vol{15,15,15,15,12,12,12,12,9,9,9,9,6,6,6,6,3,3,3,3,0}
+#voice mbSnMix = @ay{ mix{n, n, tn, tn, t} np{6} }
+#voice mbSn    = @{mbSnMix} @vol{15,15,15,15,12,12,12,12,9,9,9,9,6,6,6,6,3,3,3,3,0}
+
+#ch メロディ
+t180 l8 q8 v13 @{mbTop}
+o4 a r a r a+ r b r | > c r c+ r c+4 r4 |
+#label LOOP
+o5 d r d c+ d f e d | a4. g+ a4 r4 |
+d r d c+ d f g a | f4. e d4 c+4 |
+f r f e f a g f | b-4. a g4 r4 |
+e f e d c+ d e g | a4 g4 e4 c+4 |
+a d f d a+ d+ f+ d+ | b e g e > c < f g+ f |
+> c+ < f+ a f+ > d < g a+ g | e f f+ g g+ a a+ b |
+> c+4 r c+ c+4 r4 | d4 r d d4 r4 |
+c+4 r c+ c+4 r4 | e e- d c+ c < b b- a |
+
+#ch サブメロとノイズ
+t180 l8 q4 v11 @{mbIn}
+o4 @{mbSn} e r e r f r f+ r | g r g+ r g+4 r4 |
+@{mbIn} o4 r f r d r f r d | o4 r f r c+ r f r c+ |
+o4 r f r c r f r c | o4 r f r < b > r f r < b > |
+o4 r f r d r f r d | o4 r g r d r g r d |
+o4 r e r c+ r g r c+ | o4 r e r c+ r e r c+ |
+o4 r f r d r f+ r d+ | o4 r g r e r g+ r f |
+o4 r a r f+ r a+ r g | o4 r > c+ < r e r > c+ < r g |
+@{mbSn} o4 e4 r e e4 r4 | o4 f4 r f f4 r4 |
+o4 e4 r e e4 r4 | @{mbIn} o4 r g r e r c+ r e |
+
+#ch 擬似三角波ベース
+t180
+@{ayEnvTri}{ l8 q5
+  o2 a r a r a+ r b r   o3 c r c+ r c+4 r4
+  o2 d d > d < d d d > d < d   o2 d d > d < d d d > d < d
+  o2 d d > d < d d d > d < d   o2 d d > d < d d d > d < d
+  o2 b- b- > b- < b- b- b- > b- < b-   o2 g g > g < g g g > g < g
+  o2 a a > a < a a a > a < a   o2 a a > a < a a a > a < a
+  o2 d d d d d+ d+ d+ d+   o2 e e e e f f f f
+  o2 f+ f+ f+ f+ g g g g   o2 a a a a a a a a
+  o2 a4 r a a4 r4   o2 b-4 r b- b-4 r4
+  o2 a4 r a a4 r4   o2 a a a a a a a a }

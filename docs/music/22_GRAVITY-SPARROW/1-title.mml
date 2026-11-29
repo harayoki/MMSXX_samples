@@ -1,0 +1,32 @@
+#title Gravity Sparrow MSX/ タイトル BGM
+#about スマホを回転して遊ぶ＆MSXエミュレータ向けパズルゲームBGM
+
+#voice mxTop    = @{ayTone} @vol{15,15,14,14,14,13,13,13,13,13,13,13,13,12,12,12,12,12,12,12,12,11,11,11,11,11,11,11,11,10} @pitch{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,12,6,0,-6,-12,-6,0} @loop{pitch 18}
+#voice mxIn     = @{ayTone} @vol{15,15,15,15,12,12,12,12,9,9,9,9,6,6,6,6,3,3,3,3,0}
+#voice mxSnMix  = @ay{ mix{n, n, tn, tn, t} np{6} }
+#voice mxSn     = @{mxSnMix} @vol{15,15,15,15,12,12,12,12,9,9,9,9,6,6,6,6,3,3,3,3,0}
+#voice mxCrMix  = @ay{ mix{tn, tn, tn, tn, tn, tn, tn, tn, tn, tn, tn, tn, tn, tn, tn, tn, tn, tn, tn, tn, tn, tn, tn, tn, t} np{3} }
+#voice mxCrash  = @{mxCrMix} @vol{15,15,15,15,13,13,13,13,12,12,12,12,11,11,11,11,10,10,10,10,9,9,9,9,8,8,8,8,7,7,7,7,6,6,6,6,5,5,5,5,4,4,4,4,3}
+
+
+#ch メロディ
+t200 l8 q8 v13 @{mxTop} o5
+r c c+ d r c < a4 > | r c c+ d r e f4 |
+r g g+ a r b- > c4 < | b-4 a g+ g4 r4 |
+c f a f c+ f+ a+ f+ | d g b g d+ g+ > c < g+ |
+e f f+ g b-2 | a2. r4 |
+
+#ch サブメロとノイズ
+t200 l8 q5 v11 @{mxIn} o4
+a f @{mxSn} a @{mxIn} f a f @{mxSn} a @{mxIn} f | a e @{mxSn} a @{mxIn} e a e @{mxSn} a @{mxIn} e |
+a e- @{mxSn} a @{mxIn} e- a e- @{mxSn} a @{mxIn} e- | b- d @{mxSn} b- @{mxIn} d b- d @{mxSn} b- @{mxIn} d |
+f4 @{mxSn} f4 @{mxIn} f+4 @{mxSn} f+4 @{mxIn} | g4 @{mxSn} g4 @{mxIn} g+4 @{mxSn} g+4 @{mxIn} |
+> c < b @{mxSn} b- @{mxIn} a @{mxTop} q8 > e2 | @{mxCrash} f2. r4 |
+
+#ch 擬似三角波ベース
+t200
+@{ayEnvTri}{ l2 q6 o2
+  f > c <   f > c <
+  f > c <   b- > f <
+  > c c+    d d+
+  e4 d4 c   < f2. r4 }

@@ -1,0 +1,32 @@
+#title Gravity Sparrow MSX / Ending BGM
+#about スマホを回転して遊ぶ＆MSXエミュレータ向けパズルゲームBGM
+
+#voice meTop   = @{ayTone} @vol{15,15,14,14,14,13,13,13,13,13,13,13,13,12,12,12,12,12,12,12,12,11,11,11,11,11,11,11,11,10} @pitch{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,12,6,0,-6,-12,-6,0} @loop{pitch 18}
+#voice meIn    = @{ayTone} @vol{15,15,15,15,13,13,13,13,11,11,11,11,10,10,10,10,9,9,9,9,8}
+#voice meCrMix = @ay{ mix{tn, tn, tn, tn, tn, tn, tn, tn, tn, tn, tn, tn, tn, tn, tn, tn, tn, tn, tn, tn, tn, tn, tn, tn, t} np{3} }
+#voice meCrash = @{meCrMix} @vol{15,15,15,15,13,13,13,13,11,11,11,11,10,10,10,10,9,9,9,9,8}
+
+#ch メロディ
+t120 l8 q8 v13 @{meTop} o5
+r4 c c+ d2 | c4 < a2. > | r4 c c+ d4 e-4 | d2. r4 |
+r4 d d+ e4 f4 | g2 e4 c4 | c4 e4 f+4 a4 | g2 r4 c4 |
+f4 b- b- > c4 d4 < | e2 c2 | c4 f f g4 a4 | g2 e2 |
+f4 b- b- a4 g4 | e2 c+2 | d4 f4 g4 b4 | b-2 > c2 < |
+r4 c c+ d4 f4 | f2 d2 | e4 f4 g4 b-4 | a1 |
+
+#ch サブメロ
+t120 l2 q8 v11 @{meIn} o4
+a f | a e | a e- | f d |
+f d | e < b- > | e f+ | f e |
+d f | e g | d f | c c |
+d d | g g | f f | d e |
+a a | b- b- | g g | @{meCrash} f1 |
+
+#ch 擬似三角波ベース
+t120
+@{ayEnvTri}{ l2 q6 o2
+  f > c <   f > c <   f > e- <   b- > f <
+  g > d <   c g       a > d <    g > c <
+  b- > f <  b- b-     d a        a > e <
+  g > d <   a > e <   d g        g > c <
+  f > c <   f f       f f        f1 }

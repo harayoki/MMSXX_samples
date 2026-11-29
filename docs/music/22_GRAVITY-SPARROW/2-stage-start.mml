@@ -1,0 +1,19 @@
+#title Gravity Sparrow MSX / Stage Start ジングル
+#about スマホを回転して遊ぶ＆MSXエミュレータ向けパズルゲームBGM
+
+#voice msTop   = @{ayTone} @vol{15,15,14,14,14,13,13,13,13,13,13,13,13,12,12,12,12,12,12,12,12,11,11,11,11,11,11,11,11,10} @pitch{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,12,6,0,-6,-12,-6,0} @loop{pitch 18}
+#voice msIn    = @{ayTone} @vol{15,15,15,15,13,13,13,13,11,11,11,11,9,9,9,9,7,7,7,7,5,5,5,5,3,3,3,3,1}
+#voice msSnMix = @ay{ mix{n, n, tn, tn, t} np{6} }
+#voice msSn    = @{msSnMix} @vol{15,15,15,15,13,13,13,13,11,11,11,11,9,9,9,9,7,7,7,7,5,5,5,5,3,3,3,3,1}
+
+#ch メロディ
+t200 l8 q8 v13 @{msTop} o5
+c c c f4 c f a | > c c c < b-4. g4 |
+
+#ch サブメロとノイズ
+t200 l4 q8 v11 @{msIn} o4
+a @{msSn} b- @{msIn} b @{msSn} > c | @{msIn} c @{msSn} c @{msIn} < e2 |
+
+#ch 擬似三角波ベース
+t200
+@{ayEnvTri}{ l2 q8 o2  f > c <   c c4 r4 }
