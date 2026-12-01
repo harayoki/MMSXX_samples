@@ -1,5 +1,5 @@
 #title Disc Station EUROBEAT REMIX
-#about Disc Station のタイトルBGMとメニューBGMを、合わせてユーロビートにアレンジ。
+#about Disc Station の タイトルBGM と メニューBGM を１つに合わせてユーロビート風にアレンジ。
 #version 0.17
 // 要アドオン: tr909,、tr808,、ufo
 #fx ceiling = limiter -1.5
