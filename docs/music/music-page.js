@@ -226,8 +226,11 @@
         observer.observe(document.body, { childList: true, subtree: true });
       }
     } catch (error) {
+      console.error('[MMSXX] Music page loading failed:', error);
       const status = document.querySelector('[data-music-status]');
-      if (status) status.textContent = error.message;
+      if (status) {
+        status.textContent = '読み込みに失敗しました。ページを再読み込みしてください。 Failed to load. Please reload the page.';
+      }
     }
   })();
 })();
