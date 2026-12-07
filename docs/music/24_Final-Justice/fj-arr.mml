@@ -1,0 +1,1684 @@
+#title Final Justice SEGA FM Arrange
+#about MSX シューティングゲーム ファイナルジャスティス のメインBGM を SEGA FM音源風にアレンジ
+#version 1.0.5
+#fx e1010 = echo @time 0.03 @feedback 0.15 @mix 0.25 @highcut 7000
+#fx ymocho = chorus @rate 0.6 @depth 2 @mix 0.3
+#fxchain ymo = e1010 ymocho
+#fx cut150 = highpass 150
+#fx cut250 = highpass 250
+#fx cut400 = highpass 400
+#fx cut600 = highpass 600
+#fx room = reverb 1.2 @mix 0.12
+#fx lim = limiter -1
+#fx psgUp = eq @typeA lowshelf @freqA 20000 @gainA 3
+#gain 1
+#looptimes 1
+
+// This song plays baked voices. Run this JS before loading the MML (with the gamenotes::harrier and tr909 addons loaded).
+// Each call returns the name written in the MML below.
+// import { bakedOf } from './sound/addon.js';
+// bakedOf('gamenotes::harrier::kick'); // gamenotes::harrier::kickBaked71a54018
+// bakedOf('gamenotes::harrier::snare'); // gamenotes::harrier::snareBakede349ec4c
+// bakedOf('gamenotes::harrier::closedHihat'); // gamenotes::harrier::closedHihatBakedb59dc89d
+// bakedOf('tr909::handClap', { notes: 'o4 c' }); // tr909::handClapBaked09855807
+// bakedOf('gamenotes::harrier::hiTom'); // gamenotes::harrier::hiTomBaked7be987d0
+// bakedOf('gamenotes::harrier::midTom'); // gamenotes::harrier::midTomBaked1bc4e95d
+// bakedOf('gamenotes::harrier::lowTom'); // gamenotes::harrier::lowTomBaked39f6ac93
+// bakedOf('gamenotes::harrier::bassLow'); // gamenotes::harrier::bassLowBaked16bb5e85
+// bakedOf('gamenotes::harrier::bassMid'); // gamenotes::harrier::bassMidBaked9e6df015
+// bakedOf('gamenotes::harrier::bassHigh'); // gamenotes::harrier::bassHighBaked51f815a0
+// bakedOf('gamenotes::harrier::punchShort', { notes: 'o6 c c+ d d+ e f f+ g g+ a a+ b o7 c c+ d d+ e f f+ g g+ a a+ b', hold: 0.2 }); // gamenotes::harrier::punchShortBakedc1b04f30
+
+#voice vgmVol1 = @{ayTone} @vol{14, 13, 12, 11, 10, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 15, 14, 13, 12, 11, 10, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 15, 14, 13, 12, 11, 10}
+#voice vgmVol2 = @{ayTone} @vol{15, 14, 13, 12, 11, 10, 9, 9, 9, 9, 9, 9, 15, 14, 13, 12, 11, 10, 9, 9, 9, 9, 9, 9, 15, 14, 13, 12, 11, 10, 9}
+#voice vgmVol3 = @{ayTone} @vol{15, 14, 13, 12, 11, 10, 9}
+#voice vgmVol4 = @{ayTone} @vol{15, 14, 13, 12, 11, 10}
+#voice vgmVol5 = @{ayTone} @vol{15, 14, 13, 12, 11, 10, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 15, 14, 13, 12, 11, 10, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 15, 14, 13, 12, 11, 10}
+#voice vgmVol6 = @{ayTone} @vol{12, 11, 10, 9, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 13, 12, 11, 10, 9, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 13, 12, 11, 10, 9, 8}
+#voice vgmVol7 = @{ayTone} @vol{13, 12, 11, 10, 9, 8, 8, 8, 8, 8, 8, 8, 13, 12, 11, 10, 9, 8, 8, 8, 8, 8, 8, 8, 13, 12, 11, 10, 9, 8, 8, 8, 8, 8, 8, 8, 13, 12, 11, 10, 9, 8}
+#voice vgmVol8 = @{ayTone} @vol{13, 12, 11, 10, 9, 8}
+#voice vgmVol9 = @{ayTone} @vol{13, 12, 11, 10, 9, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 13, 12, 11, 10, 9, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 13, 12, 11, 10, 9, 8}
+#voice vgmVol10 = @{ayTone} @vol{11, 10, 9, 9, 8, 7}
+#voice vgmVol11 = @{ayTone} @vol{12, 11, 10, 9, 9, 8, 7}
+
+#voice fjLead = @{gamenotes::harrier::leadBright} @pitch{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 7, 10, 11, 11, 10, 7, 5, 2, -1, -2, -2, -1, 2} @loop{pitch 10}
+#voice fjOct = @{gamenotes::harrier::leadSoft} @pitch{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 7, 10, 11, 11, 10, 7, 5, 2, -1, -2, -2, -1, 2} @loop{pitch 10}
+#voice fjLeadLong = @{gamenotes::harrier::leadBright} @pitch{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 18, 20, 15, 6, -6, -15, -20, -18, -11} @loop{pitch 12}
+
+// fjChordHit is gamenotes::harrier::punchShort baked at o6 and o7 only (each note held 0.2 s, release included).
+// Notes outside o6-o7 play the nearest baked note at another speed. Write each chord up to the next one, or its release is cut.
+#voice fjChordHit = @{gamenotes::harrier::punchShortBakedc1b04f30}
+#voice fjPad = @{gamenotes::harrier::backing} @pitch{-120, -80, -50, -28, -12, -4, 0, 0, 5, 9, 13, 16, 17, 18, 17, 16, 13, 9, 5, 0, -5, -9, -13, -16, -17, -18, -17, -16, -13, -9, -5} @loop{pitch 7}
+
+#voice fj_bassLow = @{gamenotes::harrier::bassLowBaked16bb5e85}
+#voice fj_bassMid = @{gamenotes::harrier::bassMidBaked9e6df015}
+#voice fj_bassHigh = @{gamenotes::harrier::bassHighBaked51f815a0}
+
+#voice fjKick = @{gamenotes::harrier::kickBaked71a54018} @transpose{off}
+#voice fjSnare = @{gamenotes::harrier::snareBakede349ec4c} @transpose{off}
+#voice fjHat = @{gamenotes::harrier::closedHihatBakedb59dc89d} @transpose{off}
+#voice fjClap = @{tr909::handClapBaked09855807} @transpose{off}
+#voice fj_hiTom = @{gamenotes::harrier::hiTomBaked7be987d0} @transpose{off}
+#voice fj_midTom = @{gamenotes::harrier::midTomBaked1bc4e95d} @transpose{off}
+#voice fj_lowTom = @{gamenotes::harrier::lowTomBaked39f6ac93} @transpose{off}
+
+#voice fjPsgHit = @{ayTone} @vol{13, 14, 15, 14, 13, 13, 12, 12, 11, 11, 10}
+#voice fjPsgArp = @{ayTone} @vol{15, 13, 11, 10, 9, 8, 7}
+
+#ch Lead
+#role melody
+t150 v9 @{fjLead} @p{-0.25} @fxchain{cut150 ymo} @fxmasterchain{room lim}
+$a = {
+  @{fjLead} o4 a4. o4 a8 o4 e8 o4 e8 o4 e8 o4 a8 o4 g8. o4 e16
+  @{fjLeadLong} o4 g2 @{fjLead} o4 e4 o4 a4. o4 a8 o4 e8 o4 e8 o4 e8 o4 a8
+  o4 b8. o4 a16 @{fjLeadLong} o4 b2 @{fjLead} o4 g4
+}
+$f = {
+  @{fjLead} o5 c4. o5 c8 o4 a8 o4 a8 o4 a8 o5 c8 o5 d8. o5 c16
+  @{fjLeadLong} o5 d2. @{fjLead} o5 e8 o5 d8 o5 c8 o5 e8 o5 d8 o5 c8 o5 d8
+  o5 c8 o5 d8 o5 c8 o4 b8 o5 d8 o5 c8 o4 b8 o4 a8
+  o4 e8 o4 a4. o4 a8 o4 e8 o4 e8 o4 e8 o4 a8 o4 g8.
+  o4 e16 @{fjLeadLong} o4 g2 @{fjLead} o4 e4
+}
+$g = {
+  @{fjLead} o4 a4. o4 a8 o4 e8 o4 e8 o4 e8 o4 a8 o4 b8. o4 a16
+  @{fjLeadLong} o4 b2 @{fjLead} o4 g4 o5 c4. o5 c8 o4 a8 o4 a8 o4 a8 o5 c8
+  o5 d8. o5 c16 @{fjLeadLong} o5 d2.
+}
+$h = {
+  @{fjLead} o5 e8 o5 d8 o5 c8 o5 e8 o5 d8 o5 c8 o5 d8 o5 c8
+  o5 d8 o5 c8 o4 b8 o5 d8 o5 c8 o4 b8 o4 a8 o4 e8
+}
+$b = {
+  @{fjLead} o4 g16 o4 f16 o4 g16 o4 f16 o4 g8. o4 f16 o4 g+8 o4 g+8
+  o4 g16 o4 f16 o4 d+16 o4 f16 o4 g16 o4 f16 o4 g16 o4 f16
+  o4 g8. o4 f16 o4 g+8 o4 g+8 o4 g16 o4 f16 o4 d+16 o4 f16
+}
+$e = {
+  @{fjLead} o4 g4. o4 g16 o4 a+16 o5 c4. o5 c16 o5 d16 @{fjLeadLong} o5 d+1 @{fjLead} o4 g16
+  o4 f16 o4 g16 o4 f16 o4 g8. o4 f16 o4 g+8 o4 g+8 o4 g16
+  o4 f16 o4 d+16 o4 f16 o4 g16 o4 f16 o4 g16 o4 f16 o4 g8.
+  o4 f16 o4 g+8 o4 g+8 o4 g16 o4 f16 o4 d+16 o4 f16 o4 g4.
+  o4 g16 o4 a+16 o5 c4. o5 c16 o5 d16 r8 o5 d+8 o5 d+8
+  o5 d+8 r8 o5 f8 o5 f8 o5 f8
+}
+$c = {
+  @{fjLead} o5 g8. o5 f16 o5 g+4 o5 g+4 o5 g4 o5 f8 o5 g8 o5 d+4
+  o5 d+4 o5 d4 o5 f4 o5 f8. o5 f16 o5 d+4 o5 d4 o5 d+4
+  o5 c4 @{fjLeadLong} o4 a+2 @{fjLead} o5 g8. o5 f16 o5 g+4 o5 g+4 o5 g4 o5 f8
+  o5 g8 o5 d+4 o5 d+4 o5 d4
+}
+$d = {
+  @{fjLead} o5 f4 o5 f8. o5 f16 o5 d+4 o5 d4 @{fjLeadLong} o5 d+2 o5 d2 @{fjLead} o5 e8.
+  o5 d16 o5 f4 o5 f4 o5 e4 o5 d8 o5 e8 o5 c4 o5 c4
+  o4 b4 o5 d4 o5 d8. o5 d16 o5 c4 o4 b4 o5 c4 o4 a4
+  @{fjLeadLong} o4 g2 @{fjLead} o5 e8. o5 d16 o5 f4 o5 f4 o5 e4 o5 d8 o5 e8
+  o5 c4 o5 c4 o4 b4 o5 d4 o5 d8. o5 d16 o5 c4 o4 b4
+  @{fjLeadLong} o5 c2 o4 b2
+}
+r1 r1 r1 r1
+#label LOOP
+$a $f $g $h $b $e $c $d
+$a $f $g $h $b $e $c $d
+#label OUTRO
+$a @fade{0,40} $f $g
+
+#ch Echo
+#role melody
+t150 v4 @{fjLead} @p{1} @fxchain{cut250}
+$a = {
+  r1 r1 r1 r1
+}
+$a2 = {
+  r8 o4 a4. o4 a8 o4 e8 o4 e8 o4 e8 o4 a8 o4 g8.
+  o4 e16 o4 g2 o4 e4 o4 a4. o4 a8 o4 e8 o4 e8 o4 e8
+  o4 a8 o4 b8. o4 a16 o4 b2 o4 g8
+}
+$f = {
+  r1 r1 r1 r1 r1 r1
+}
+$f2 = {
+  r8 o5 c4. o5 c8 o4 a8 o4 a8 o4 a8 o5 c8 o5 d8.
+  o5 c16 o5 d2. o5 e8 o5 d8 o5 c8 o5 e8 o5 d8 o5 c8
+  o5 d8 o5 c8 o5 d8 o5 c8 o4 b8 o5 d8 o5 c8 o4 b8
+  o4 a8 o4 e8 o4 a4. o4 a8 o4 e8 o4 e8 o4 e8 o4 a8
+  o4 g8. o4 e16 o4 g2 o4 e8
+}
+$g = {
+  r1 r1 r1 r1
+}
+$g2 = {
+  r8 o4 a4. o4 a8 o4 e8 o4 e8 o4 e8 o4 a8 o4 b8.
+  o4 a16 o4 b2 o4 g4 o5 c4. o5 c8 o4 a8 o4 a8 o4 a8
+  o5 c8 o5 d8. o5 c16 o5 d2&d8
+}
+$h = {
+  r1 r1
+}
+$h2 = {
+  r8 o5 e8 o5 d8 o5 c8 o5 e8 o5 d8 o5 c8 o5 d8
+  o5 c8 o5 d8 o5 c8 o4 b8 o5 d8 o5 c8 o4 b8 o4 a8
+}
+$b = {
+  r1 r1
+}
+$e = {
+  r1 r1 r1 r1 r1 r1
+}
+$c = {
+  o5 f8 o5 g8. o5 f16 o5 g+4 o5 g+4 o5 g4 o5 f8 o5 g8
+  o5 d+4 o5 d+4 o5 d4 o5 f4 o5 f8. o5 f16 o5 d+4 o5 d4
+  o5 d+4 o5 c4 o4 a+2 o5 g8. o5 f16 o5 g+4 o5 g+4 o5 g4
+  o5 f8 o5 g8 o5 d+4 o5 d+4 o5 d8
+}
+$d = {
+  r8 o5 f4 o5 f8. o5 f16 o5 d+4 o5 d4 o5 d+2 o5 d2
+  o5 e8. o5 d16 o5 f4 o5 f4 o5 e4 o5 d8 o5 e8 o5 c4
+  o5 c4 o4 b4 o5 d4 o5 d8. o5 d16 o5 c4 o4 b4 o5 c4
+  o4 a4 o4 g2 o5 e8. o5 d16 o5 f4 o5 f4 o5 e4 o5 d8
+  o5 e8 o5 c4 o5 c4 o4 b4 o5 d4 o5 d8. o5 d16 o5 c4
+  o4 b4 o5 c2 o4 b4.
+}
+r1 r1 r1 r1
+$a $f $g $h $b $e $c $d
+$a2 $f2 $g2 $h2 $b $e $c $d
+$a2 @fade{0,40} $f2 $g2
+
+#ch Answer
+#role melody
+t150 v6 @{gamenotes::harrier::leadSoft} @p{0.8} @fxchain{cut250 ymo}
+$a = {
+  r1 r1 r1 r1
+}
+$f = {
+  r1 r1 r1 r1
+  r1 r2 o6 d16 o6 c16 o5 b16 o5 a16 r4
+}
+$g = {
+  r1 r2 o6 f16 o6 e16 o6 d16 o6 c16 r1 r1 o6 a16 o6 g16
+  o6 f16 o6 e16
+}
+$h = {
+  r1 r1
+}
+$b = {
+  r1 r1
+}
+$e = {
+  r1 r2. o6 a+16 o6 g+16 o6 g16 o6 f16 r1 r1 r1 r1
+}
+$c = {
+  r1 r1 r1 r2. o6 f16 o6 d+16 o6 d16 o6 c16 r1 r1
+}
+$d = {
+  r1 r4 o6 a+16 o6 g+16 o6 g16 o6 f16 r4 o6 g+16 o6 g16
+  o6 f16 o6 d+16 r1 r1 r1 r2. o6 d16 o6 c16 o5 b16 o5 a16 r1 r1 r1 r4
+  o6 g16 o6 f16 o6 e16 o6 d16 r4 o6 f16 o6 e16 o6 d16
+  o6 c16
+}
+r1 r1 r1 r1
+$a $f $g $h $b $e $c $d
+$a $f $g $h $b $e $c $d
+$a @fade{0,40} $f $g
+
+#ch LeadOct
+#role melody
+t150 v4 @{fjOct} @p{0.6} @fxchain{cut400 ymo}
+$a = {
+  r1 r1 r1 r1
+}
+$a2 = {
+  o5 a4. o5 a8 o5 e8 o5 e8 o5 e8 o5 a8 o5 g8. o5 e16
+  o5 g2 o5 e4 o5 a4. o5 a8 o5 e8 o5 e8 o5 e8 o5 a8
+  o5 b8. o5 a16 o5 b2 o5 g4
+}
+$f = {
+  r1 r1 r1 r1 r1 r1
+}
+$f2 = {
+  o6 c4. o6 c8 o5 a8 o5 a8 o5 a8 o6 c8 o6 d8. o6 c16
+  o6 d2. o6 e8 o6 d8 o6 c8 o6 e8 o6 d8 o6 c8 o6 d8
+  o6 c8 o6 d8 o6 c8 o5 b8 o6 d8 o6 c8 o5 b8 o5 a8
+  o5 e8 o5 a4. o5 a8 o5 e8 o5 e8 o5 e8 o5 a8 o5 g8.
+  o5 e16 o5 g2 o5 e4
+}
+$g = {
+  r1 r1 r1 r1
+}
+$g2 = {
+  o5 a4. o5 a8 o5 e8 o5 e8 o5 e8 o5 a8 o5 b8. o5 a16
+  o5 b2 o5 g4 o6 c4. o6 c8 o5 a8 o5 a8 o5 a8 o6 c8
+  o6 d8. o6 c16 o6 d2.
+}
+$h = {
+  r1 r1
+}
+$h2 = {
+  o6 e8 o6 d8 o6 c8 o6 e8 o6 d8 o6 c8 o6 d8 o6 c8
+  o6 d8 o6 c8 o5 b8 o6 d8 o6 c8 o5 b8 o5 a8 o5 e8
+}
+$b = {
+  r1 r1
+}
+$e = {
+  r1 r1 r1 r1 r1 r1
+}
+$c = {
+  o6 g8. o6 f16 o6 g+4 o6 g+4 o6 g4 o6 f8 o6 g8 o6 d+4
+  o6 d+4 o6 d4 o6 f4 o6 f8. o6 f16 o6 d+4 o6 d4 o6 d+4
+  o6 c4 o5 a+2 o6 g8. o6 f16 o6 g+4 o6 g+4 o6 g4 o6 f8
+  o6 g8 o6 d+4 o6 d+4 o6 d4
+}
+$d = {
+  o6 f4 o6 f8. o6 f16 o6 d+4 o6 d4 o6 d+2 o6 d2 o6 e8.
+  o6 d16 o6 f4 o6 f4 o6 e4 o6 d8 o6 e8 o6 c4 o6 c4
+  o5 b4 o6 d4 o6 d8. o6 d16 o6 c4 o5 b4 o6 c4 o5 a4
+  o5 g2 o6 e8. o6 d16 o6 f4 o6 f4 o6 e4 o6 d8 o6 e8
+  o6 c4 o6 c4 o5 b4 o6 d4 o6 d8. o6 d16 o6 c4 o5 b4
+  o6 c2 o5 b2
+}
+r1 r1 r1 r1
+$a $f $g $h $b $e $c $d
+$a2 $f2 $g2 $h2 $b $e $c $d
+$a2 @fade{0,40} $f2 $g2
+
+#ch High
+#role melody
+t150 v6 @{gamenotes::harrier::leadSoft} @p{0.7} @fxchain{cut400 ymo}
+$a = {
+  r1 r1 r1 r1
+}
+$f = {
+  r1 r1 r1 r1
+  o5 c2 o5 d4 o5 c4 o4 b2 o5 g2
+}
+$g = {
+  o5 f2 o5 a4 o6 e4 o6 d4 o6 c4 o5 b8. o6 c8. r8
+  o6 e1 o5 b1
+}
+$h = {
+  o4 f8 o3 a8 o4 c8 o4 g4 o3 b8 o4 d8 o4 g8 o4 a8
+  o4 c8 o4 e8 o4 b4 o4 d8 o4 g8 o4 b8
+}
+$b = {
+  r1 r1
+}
+$e = {
+  r1 r1 r1 r1 r1 r1
+}
+$c = {
+  r1 r1 r1 r1 r1 r1
+}
+$d = {
+  r1 r1 r1 r1 r1 r1 r1 r1
+  r1 r1
+}
+r1 r1 r1 r1
+$a $f $g $h $b $e $c $d
+$a $f $g $h $b $e $c $d
+$a @fade{0,40} $f $g
+
+#ch Counter
+#role chords
+t150 v5 @{gamenotes::harrier::punchTight} @p{-0.8} @fxchain{cut250}
+$a = {
+  r1 r1 r1 r1
+}
+$f = {
+  r1 r1 r1 r1 r1 r1
+}
+$g = {
+  r1 r1 r1 r1
+}
+$h = {
+  r1 r1
+}
+$b = {
+  v4 o7 d+16 r16 o7 d16 r16 o7 c+16 r16 o7 c16 r16
+  o7 d+16 r16 o7 d16 r16 o7 c+16 r16 o7 c16 r16
+  o7 d+16 r16 o7 d16 r16 o7 c+16 r16 o7 c16 r16
+  o7 d+16 r16 o7 d16 r16 o7 c+16 r16 o7 c16 r16
+}
+$e = {
+  v4 o6 d+4. o6 d+16 o6 f16 o6 g4. o6 g16 o6 a+16 o7 c1 o7 d+16
+  r16 o7 d16 r16 o7 c+16 r16 o7 c16 r16 o7 d+16
+  r16 o7 d16 r16 o7 c+16 r16 o7 c16 r16 o7 d+16
+  r16 o7 d16 r16 o7 c+16 r16 o7 c16 r16 o7 d+16
+  r16 o7 d16 r16 o7 c+16 r16 o7 c16 r16 o6 d+4.
+  o6 d+16 o6 f16 o6 g4. o6 g16 o6 a+16 r8 o7 c16 r16
+  o7 c16 r16 o7 c16 r8. o7 d16 r16 o7 d16 r16
+  o7 d16 r16
+}
+$e2 = {
+  v5 o6 d+4. o6 d+16 o6 f16 o6 g4. o6 g16 o6 a+16 o7 c1 v4 o7 d+16
+  r16 o7 d16 r16 o7 c+16 r16 o7 c16 r16 o7 d+16
+  r16 o7 d16 r16 o7 c+16 r16 o7 c16 r16 o7 d+16
+  r16 o7 d16 r16 o7 c+16 r16 o7 c16 r16 o7 d+16
+  r16 o7 d16 r16 o7 c+16 r16 o7 c16 r16 v5 o6 d+4.
+  o6 d+16 o6 f16 o6 g4. o6 g16 o6 a+16 r8 o7 c16 r16
+  o7 c16 r16 o7 c16 r8. o7 d16 r16 o7 d16 r16
+  o7 d16 r16
+}
+$c = {
+  r1 r1 r1 r1 r1 r1
+}
+$d = {
+  r1 r1 r1 r1 r1 r1 r1 r1
+  r1 r1
+}
+r1 r1 r1 r1
+$a $f $g $h $b $e $c $d
+$a $f $g $h $b $e2 $c $d
+$a @fade{0,40} $f $g
+
+#ch Chords
+#role chords
+t150 @p{0.7} @fxchain{cut250}
+$a = {
+  r1
+  r1
+  r1
+  r1
+}
+$f = {
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+}
+$g = {
+  r1
+  r1
+  r1
+  r1
+}
+$h = {
+  r1
+  r1
+}
+$b = {
+  @{fjChordHit} v4 o6 'g+>cd+'4. o6 'g+>cd+'4 o6 'g+>cd+'4.
+  o6 'g+>cd+'4. o6 'g+>cd+'4 o6 'g+>cd+'4.
+}
+$e = {
+  @{fjChordHit} v4 o6 'g>cd+'4. o6 'g>cd+'4. o6 'g>cd+'4
+  o6 'g>cd+'4. o6 'g>cd+'4. o6 'g>cd+'4
+  o6 'g+>cd+'4. o6 'g+>cd+'4 o6 'g+>cd+'4.
+  o6 'g+>cd+'4. o6 'g+>cd+'4 o6 'g+>cd+'4.
+  o6 'g>cd+'4. o6 'g>cd+'4. o6 'g>cd+'4
+  @{fjChordHit} v5 r8 o6 'g>cd+'8 o6 'g>cd+'8 o6 'g>cd+'4 o6 'fa+>d'8 o6 'fa+>d'8 o6 'fa+>d'8
+}
+$c = {
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+}
+$d = {
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+}
+r1
+r1
+r1
+r1
+$a $f $g $h $b $e $c $d
+$a $f $g $h $b $e $c $d
+$a @fade{0,40} $f $g
+
+#ch ThemeHi
+#role chords
+t150 @{gamenotes::harrier::backing} @p{-1} @fxchain{cut150}
+$a = {
+  v9 o5 e2&o5 e2&
+  o5 e2&o5 e2
+  o5 e2&o5 e2&
+  o5 d2&o5 d2
+}
+$a2 = {
+  v11 o5 f2&o5 e2&
+  o5 e2&o5 e2
+  o5 e2&o5 e2&
+  o5 d2&o5 d2
+}
+$f = {
+  v9 o5 e2&o5 e2&
+  o5 e2&o5 e2
+  o5 d2&o5 g2&
+  o5 a2&o5 g2
+  v11 o5 f2&o5 e2&
+  o5 e2&o5 e2
+}
+$f2 = {
+  v11 o5 e2&o5 e2&
+  o5 e2&o5 e2
+  o5 d2&o5 g2&
+  o5 a2&o5 g2
+  v13 o5 f2&o5 e2&
+  o5 e2&o5 e2
+}
+$g = {
+  v11 o5 e2&o5 e2&
+  o5 d2&o5 d2
+  o5 e2&o5 e2&
+  o5 e2&o5 e2
+}
+$g2 = {
+  v13 o5 e2&o5 e2&
+  o5 d2&o5 d2
+  o5 e2&o5 e2&
+  o5 e2&o5 e2
+}
+$h = {
+  v11 o5 d2&o5 g2&
+  o5 a2&o5 g2
+}
+$h2 = {
+  v13 o5 d2&o5 g2&
+  o5 a2&o5 g2
+}
+$b = {
+  r1
+  r1
+}
+$b2 = {
+  v11 o5 g+2&o5 g+2&
+  o5 g+2&o5 g+2
+}
+$e = {
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+}
+$e2 = {
+  v11 o5 g2&o5 g2&
+  o5 g2&o5 g2
+  o5 g+2&o5 g+2&
+  o5 g+2&o5 g+2
+  o5 g2&o5 g2
+  r1
+}
+$c = {
+  v11 o5 d+2&o5 d+2&
+  o5 d+2&o5 g2
+  o5 f2&o5 f2&
+  o5 f2&o5 f2
+  o5 d+2&o5 d+2&
+  o5 d+2&o5 g2
+}
+$c2 = {
+  v13 o5 d+2&o5 d+2&
+  o5 d+2&o5 g2
+  o5 f2&o5 f2&
+  o5 f2&o5 f2
+  o5 d+2&o5 d+2&
+  o5 d+2&o5 g2
+}
+$d = {
+  v11 o5 f2&o5 d+2&
+  o5 d+2&o5 d2
+  v13 o5 g2&o5 g2&
+  o5 g2&o5 g2
+  o5 g2&o5 g2&
+  o5 g2&o5 g2
+  o5 a2&o5 a2&
+  o5 a2&o5 a2
+  o5 a2&o5 a2&
+  o5 a2&o5 g2
+}
+$d2 = {
+  v13 o5 f2&o5 d+2&
+  o5 d+2&o5 d2
+  v15 o5 g2&o5 g2&
+  o5 g2&o5 g2
+  o5 g2&o5 g2&
+  o5 g2&o5 g2
+  o5 a2&o5 a2&
+  o5 a2&o5 a2
+  o5 a2&o5 a2&
+  o5 a2&o5 g2
+}
+r1
+r1
+r1
+v8 @fade{0,0} @fade{15,4} o5 e1
+$a $f $g $h $b $e $c $d
+$a2 $f2 $g2 $h2 $b2 $e2 $c2 $d2
+$a2 @fade{0,40} $f2 $g2
+
+#ch ThemeLo
+#role chords
+t150 @{gamenotes::harrier::backing} @p{1} @fxchain{cut150}
+$a = {
+  v9 o5 c2&o5 c2&
+  o4 b2&o4 b2
+  o5 c2&o5 c2&
+  o4 b2&o4 b2
+}
+$a2 = {
+  v11 o5 c2&o5 c2&
+  o4 b2&o4 b2
+  o5 c2&o5 c2&
+  o4 b2&o4 b2
+}
+$f = {
+  v9 o5 c2&o5 c2&
+  o4 b2&o4 b2
+  o4 a2&o5 d2&
+  o5 f2&o5 d2
+  v11 o5 c2&o5 c2&
+  o4 b2&o4 b2
+}
+$f2 = {
+  v11 o5 c2&o5 c2&
+  o4 b2&o4 b2
+  o4 a2&o5 d2&
+  o5 f2&o5 d2
+  v13 o5 c2&o5 c2&
+  o4 b2&o4 b2
+}
+$g = {
+  v11 o5 c2&o5 c2&
+  o4 b2&o4 b2
+  o5 c2&o5 c2&
+  o4 b2&o4 b2
+}
+$g2 = {
+  v13 o5 c2&o5 c2&
+  o4 b2&o4 b2
+  o5 c2&o5 c2&
+  o4 b2&o4 b2
+}
+$h = {
+  v11 o4 a2&o5 d2&
+  o5 f2&o5 d2
+}
+$h2 = {
+  v13 o4 a2&o5 d2&
+  o5 f2&o5 d2
+}
+$b = {
+  r1
+  r1
+}
+$b2 = {
+  v11 o5 f2&o5 f2&
+  o5 f2&o5 f2
+}
+$e = {
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+}
+$e2 = {
+  v11 o5 d+2&o5 d+2&
+  o5 d+2&o5 d+2
+  o5 f2&o5 f2&
+  o5 f2&o5 f2
+  o5 d+2&o5 d+2
+  r1
+}
+$c = {
+  v11 o4 a+2&o4 a+2&
+  o4 a+2&o4 a+2
+  o4 a+2&o4 a+2&
+  o4 a+2&o4 a+2
+  o5 c2&o5 c2&
+  o5 c2&o5 c2
+}
+$c2 = {
+  v13 o4 a+2&o4 a+2&
+  o4 a+2&o4 a+2
+  o4 a+2&o4 a+2&
+  o4 a+2&o4 a+2
+  o5 c2&o5 c2&
+  o5 c2&o5 c2
+}
+$d = {
+  v11 o5 c2&o5 c2&
+  o5 c2&o4 a+2
+  v13 o5 c2&o5 c2&
+  o5 c2&o5 e2
+  o5 d2&o5 d2&
+  o5 d2&o5 d2
+  o5 c2&o5 c2&
+  o5 c2&o5 e2
+  o5 f2&o5 f2&
+  o5 e2&o5 d2
+}
+$d2 = {
+  v13 o5 c2&o5 c2&
+  o5 c2&o4 a+2
+  v15 o5 c2&o5 c2&
+  o5 c2&o5 e2
+  o5 d2&o5 d2&
+  o5 d2&o5 d2
+  o5 c2&o5 c2&
+  o5 c2&o5 e2
+  o5 f2&o5 f2&
+  o5 e2&o5 d2
+}
+r1
+r1
+r1
+v8 @fade{0,0} @fade{15,4} o4 g+1
+$a $f $g $h $b $e $c $d
+$a2 $f2 $g2 $h2 $b2 $e2 $c2 $d2
+$a2 @fade{0,40} $f2 $g2
+
+#ch Pip
+#role melody
+t150 v5 @{gamenotes::harrier::leadSoft} @p{0.9} @fxchain{cut600 ymo}
+$a = {
+  r1
+  r1
+  r1
+  r1
+}
+$a2 = {
+  r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16
+  r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16
+  r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16
+  r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16
+}
+$f = {
+  r1
+  r1
+  r1
+  r1
+  r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16
+  r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16
+}
+$f2 = {
+  r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16
+  r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16
+  r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16
+  r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16
+  r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16
+  r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16
+}
+$g = {
+  r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16
+  r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16
+  r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16
+  r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16
+}
+$h = {
+  r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16
+  r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16
+}
+$b = {
+  r1
+  r1
+}
+$e = {
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+}
+$c = {
+  r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16
+  r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16
+  r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16
+  r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16
+  r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16
+  r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16
+}
+$c2 = {
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+}
+$d = {
+  r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16
+  r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16
+  r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16
+  r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16
+  r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16
+  r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16
+  r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16
+  r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16
+  r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16
+  r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16 r8 o6 g16 r16
+}
+$d2 = {
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+}
+r1
+r1
+r1
+r1
+$a $f $g $h $b $e $c $d
+$a2 $f2 $g $h $b $e $c2 $d2
+$a2 @fade{0,40} $f2 $g
+
+#ch Bass
+#role bass
+t150 v13 @p{0}
+$a = {
+  @{fj_bassLow} o1 f8 @{fj_bassMid} o2 f16 r16 @{fj_bassLow} o1 f8 @{fj_bassMid} o2 f16 r16 @{fj_bassLow} o1 f8 @{fj_bassMid} o2 f16 r16 @{fj_bassLow} o1 f8 @{fj_bassMid} o2 f16 r16
+  @{fj_bassLow} o1 e8 @{fj_bassMid} o2 e16 r16 @{fj_bassLow} o1 e8 @{fj_bassMid} o2 e16 r16 @{fj_bassLow} o1 e8 @{fj_bassMid} o2 e16 r16 @{fj_bassLow} o1 e8 @{fj_bassMid} o2 e16 r16
+  @{fj_bassLow} o1 f8 @{fj_bassMid} o2 f16 r16 @{fj_bassLow} o1 f8 @{fj_bassMid} o2 f16 r16 @{fj_bassLow} o1 f8 @{fj_bassMid} o2 f16 r16 @{fj_bassLow} o1 f8 @{fj_bassMid} o2 f16 r16
+  @{fj_bassLow} o1 g8 @{fj_bassMid} o2 g16 r16 @{fj_bassLow} o1 g8 @{fj_bassMid} o2 g16 r16 @{fj_bassLow} o1 g8 @{fj_bassMid} o2 g16 r16 @{fj_bassLow} o1 g8 @{fj_bassMid} o2 g16 r16
+}
+$f = {
+  @{fj_bassLow} o1 f8 @{fj_bassMid} o2 f16 r16 @{fj_bassLow} o1 f8 @{fj_bassMid} o2 f16 r16 @{fj_bassLow} o1 f8 @{fj_bassMid} o2 f16 r16 @{fj_bassLow} o1 f8 @{fj_bassMid} o2 f16 r16
+  @{fj_bassLow} o1 e8 @{fj_bassMid} o2 e16 r16 @{fj_bassLow} o1 e8 @{fj_bassMid} o2 e16 r16 @{fj_bassLow} o1 e8 @{fj_bassMid} o2 e16 r16 @{fj_bassLow} o1 e8 @{fj_bassMid} o2 e16 r16
+  @{fj_bassLow} o1 d8 @{fj_bassMid} o2 d16 r16 @{fj_bassLow} o1 d8 @{fj_bassLow} o1 e4 @{fj_bassMid} o2 e16 r16 @{fj_bassLow} o1 e8 @{fj_bassMid} o2 e16 r16 @{fj_bassLow} o1 f8
+  @{fj_bassMid} o2 f16 r16 @{fj_bassLow} o1 f8 @{fj_bassLow} o1 g4 @{fj_bassMid} o2 g16 r16 @{fj_bassLow} o1 g8 @{fj_bassMid} o2 g16 r16 @{fj_bassLow} o1 f8 @{fj_bassMid} o2 f16 r16
+  @{fj_bassLow} o1 f8 @{fj_bassMid} o2 f16 r16 @{fj_bassLow} o1 f8 @{fj_bassMid} o2 f16 r16 @{fj_bassLow} o1 f8 @{fj_bassMid} o2 f16 r16 @{fj_bassLow} o1 e8 @{fj_bassMid} o2 e16 r16
+  @{fj_bassLow} o1 e8 @{fj_bassMid} o2 e16 r16 @{fj_bassLow} o1 e8 @{fj_bassMid} o2 e16 r16 @{fj_bassLow} o1 e8 @{fj_bassMid} o2 e16 r16
+}
+$g = {
+  @{fj_bassLow} o1 f8 @{fj_bassMid} o2 f16 r16 @{fj_bassLow} o1 f8 @{fj_bassMid} o2 f16 r16 @{fj_bassLow} o1 f8 @{fj_bassMid} o2 f16 r16 @{fj_bassLow} o1 f8 @{fj_bassMid} o2 f16 r16
+  @{fj_bassLow} o1 g8 @{fj_bassMid} o2 g16 r16 @{fj_bassLow} o1 g8 @{fj_bassMid} o2 g16 r16 @{fj_bassLow} o1 g8 @{fj_bassMid} o2 g16 r16 @{fj_bassLow} o1 g8 @{fj_bassMid} o2 g16 r16
+  @{fj_bassLow} o1 f8 @{fj_bassMid} o2 f16 r16 @{fj_bassLow} o1 f8 @{fj_bassMid} o2 f16 r16 @{fj_bassLow} o1 f8 @{fj_bassMid} o2 f16 r16 @{fj_bassLow} o1 f8 @{fj_bassMid} o2 f16 r16
+  @{fj_bassLow} o1 e8 @{fj_bassMid} o2 e16 r16 @{fj_bassLow} o1 e8 @{fj_bassMid} o2 e16 r16 @{fj_bassLow} o1 e8 @{fj_bassMid} o2 e16 r16 @{fj_bassLow} o1 e8 @{fj_bassMid} o2 e16 r16
+}
+$h = {
+  @{fj_bassLow} o1 d8 @{fj_bassMid} o2 d16 r16 @{fj_bassLow} o1 d8 @{fj_bassLow} o1 e4 @{fj_bassMid} o2 e16 r16 @{fj_bassLow} o1 e8 @{fj_bassMid} o2 e16 r16 @{fj_bassLow} o1 f8
+  @{fj_bassMid} o2 f16 r16 @{fj_bassLow} o1 f8 @{fj_bassLow} o1 g4 @{fj_bassMid} o2 g16 r16 @{fj_bassLow} o1 g8 @{fj_bassMid} o2 g16 r16
+}
+$b = {
+  @{fj_bassLow} o1 g+8 @{fj_bassLow} o1 d+8 @{fj_bassLow} o1 f8 @{fj_bassLow} o1 g+4 @{fj_bassLow} o1 d+8 @{fj_bassLow} o1 f8 @{fj_bassLow} o1 d+8 @{fj_bassLow} o1 g+8
+  @{fj_bassLow} o1 d+8 @{fj_bassLow} o1 f8 @{fj_bassLow} o1 g+4 @{fj_bassLow} o1 d+8 @{fj_bassLow} o1 f8 @{fj_bassLow} o1 d+8
+}
+$e = {
+  @{fj_bassLow} o2 c8 @{fj_bassLow} o1 g8 @{fj_bassLow} o2 c8 @{fj_bassLow} o1 g8 @{fj_bassLow} o2 c8 @{fj_bassLow} o1 g8 @{fj_bassLow} o2 c8 @{fj_bassLow} o1 g8
+  @{fj_bassLow} o2 c8 @{fj_bassLow} o1 g8 @{fj_bassLow} o2 c8 @{fj_bassLow} o1 g8 @{fj_bassLow} o2 c8 @{fj_bassLow} o1 g8 @{fj_bassLow} o2 c8 @{fj_bassLow} o1 g8
+  @{fj_bassLow} o1 g+8 @{fj_bassLow} o1 d+8 @{fj_bassLow} o1 f8 @{fj_bassLow} o1 g+4 @{fj_bassLow} o1 d+8 @{fj_bassLow} o1 f8 @{fj_bassLow} o1 d+8 @{fj_bassLow} o1 g+8
+  @{fj_bassLow} o1 d+8 @{fj_bassLow} o1 f8 @{fj_bassLow} o1 g+4 @{fj_bassLow} o1 d+8 @{fj_bassLow} o1 f8 @{fj_bassLow} o1 d+8 @{fj_bassLow} o2 c8 @{fj_bassLow} o1 g8
+  @{fj_bassLow} o2 c8 @{fj_bassLow} o1 g8 @{fj_bassLow} o2 c8 @{fj_bassLow} o1 g8 @{fj_bassLow} o2 c8 @{fj_bassLow} o1 g8 r8 @{fj_bassLow} o2 c8
+  @{fj_bassLow} o2 c8 @{fj_bassLow} o2 c8 r8 @{fj_bassMid} o2 d8 @{fj_bassMid} o2 d8 @{fj_bassMid} o2 d8
+}
+$c = {
+  @{fj_bassLow} o1 d+8 @{fj_bassMid} o2 d+16 r16 @{fj_bassLow} o1 d+8 @{fj_bassMid} o2 d+16 r16 @{fj_bassLow} o1 d+8 @{fj_bassMid} o2 d+16 r16 @{fj_bassLow} o1 d+8 @{fj_bassMid} o2 d+16 r16
+  @{fj_bassLow} o1 d+8 @{fj_bassMid} o2 d+16 r16 @{fj_bassLow} o1 d+8 @{fj_bassMid} o2 d+16 r16 @{fj_bassLow} o1 d+8 @{fj_bassMid} o2 d+16 r16 @{fj_bassLow} o1 d+8 @{fj_bassMid} o2 d+16 r16
+  @{fj_bassLow} o1 a+8 @{fj_bassHigh} o2 a+16 r16 @{fj_bassLow} o1 a+8 @{fj_bassHigh} o2 a+16 r16 @{fj_bassLow} o1 a+8 @{fj_bassHigh} o2 a+16 r16 @{fj_bassLow} o1 a+8 @{fj_bassHigh} o2 a+16 r16
+  @{fj_bassLow} o1 a+8 @{fj_bassHigh} o2 a+16 r16 @{fj_bassLow} o1 a+8 @{fj_bassHigh} o2 a+16 r16 @{fj_bassLow} o1 a+8 @{fj_bassHigh} o2 a+16 r16 @{fj_bassLow} o1 a+8 @{fj_bassHigh} o2 a+16 r16
+  @{fj_bassLow} o1 c8 @{fj_bassLow} o2 c16 r16 @{fj_bassLow} o1 c8 @{fj_bassLow} o2 c16 r16 @{fj_bassLow} o1 c8 @{fj_bassLow} o2 c16 r16 @{fj_bassLow} o1 c8 @{fj_bassLow} o2 c16 r16
+  @{fj_bassLow} o1 c8 @{fj_bassLow} o2 c16 r16 @{fj_bassLow} o1 c8 @{fj_bassLow} o2 c16 r16 @{fj_bassLow} o1 c8 @{fj_bassMid} o2 d+8 @{fj_bassLow} o1 f8 @{fj_bassMid} o2 g8
+}
+$d = {
+  @{fj_bassLow} o1 g+8 @{fj_bassMid} o2 g+16 r16 @{fj_bassLow} o1 g+8 @{fj_bassMid} o2 g+16 r16 @{fj_bassLow} o1 g+8 @{fj_bassMid} o2 g+16 r16 @{fj_bassLow} o1 g+8 @{fj_bassMid} o2 g+16 r16
+  @{fj_bassLow} o1 c8 @{fj_bassLow} o2 c16 r16 @{fj_bassLow} o1 c8 @{fj_bassLow} o2 c16 r16 @{fj_bassLow} o1 a+8 @{fj_bassHigh} o2 a+16 r16 @{fj_bassLow} o1 a+8 @{fj_bassHigh} o2 a+16 r16
+  @{fj_bassLow} o1 c8 @{fj_bassLow} o2 c16 r16 @{fj_bassLow} o1 c8 @{fj_bassLow} o2 c16 r16 @{fj_bassLow} o1 c8 @{fj_bassLow} o2 c16 r16 @{fj_bassLow} o1 c8 @{fj_bassLow} o2 c16 r16
+  @{fj_bassLow} o1 c8 @{fj_bassLow} o2 c16 r16 @{fj_bassLow} o1 c8 @{fj_bassLow} o2 c16 r16 @{fj_bassLow} o1 c8 @{fj_bassLow} o2 c16 r16 @{fj_bassLow} o1 c8 @{fj_bassLow} o2 c16 r16
+  @{fj_bassLow} o1 g8 @{fj_bassMid} o2 g16 r16 @{fj_bassLow} o1 g8 @{fj_bassMid} o2 g16 r16 @{fj_bassLow} o1 g8 @{fj_bassMid} o2 g16 r16 @{fj_bassLow} o1 g8 @{fj_bassMid} o2 g16 r16
+  @{fj_bassLow} o1 g8 @{fj_bassMid} o2 g16 r16 @{fj_bassLow} o1 g8 @{fj_bassMid} o2 g16 r16 @{fj_bassLow} o1 g8 @{fj_bassMid} o2 g16 r16 @{fj_bassLow} o1 g8 @{fj_bassMid} o2 g16 r16
+  @{fj_bassLow} o1 a8 @{fj_bassMid} o2 a16 r16 @{fj_bassLow} o1 a8 @{fj_bassMid} o2 a16 r16 @{fj_bassLow} o1 a8 @{fj_bassMid} o2 a16 r16 @{fj_bassLow} o1 a8 @{fj_bassMid} o2 a16 r16
+  @{fj_bassLow} o1 a8 @{fj_bassMid} o2 a16 r16 @{fj_bassLow} o1 a8 @{fj_bassMid} o2 a16 r16 @{fj_bassLow} o1 a8 @{fj_bassLow} o2 c8 @{fj_bassLow} o1 d8 @{fj_bassMid} o2 e8
+  @{fj_bassLow} o1 f8 @{fj_bassMid} o2 f16 r16 @{fj_bassLow} o1 f8 @{fj_bassMid} o2 f16 r16 @{fj_bassLow} o1 f8 @{fj_bassMid} o2 f16 r16 @{fj_bassLow} o1 f8 @{fj_bassMid} o2 f16 r16
+  @{fj_bassLow} o1 a8 @{fj_bassMid} o2 a16 r16 @{fj_bassLow} o1 a8 @{fj_bassMid} o2 a16 r16 @{fj_bassLow} o1 g8 @{fj_bassMid} o2 g16 r16 @{fj_bassLow} o1 g8 @{fj_bassMid} o2 g16 r16
+}
+r1 r1 r1 r1
+$a $f $g $h $b $e $c $d
+$a $f $g $h $b $e $c $d
+$a @fade{0,40} $f $g
+
+#ch Kick
+#role drums
+t150 @{fjKick} @p{0}
+$a = {
+  v9 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+  v9 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+  v9 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+  v9 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+}
+$a2 = {
+  v10 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+  v10 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+  v10 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+  v10 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+}
+$f = {
+  v9 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+  v9 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+  v9 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+  v9 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+  v10 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+  v10 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+}
+$f2 = {
+  v10 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+  v10 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+  v10 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+  v10 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+  v10 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+  v10 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+}
+$g = {
+  v10 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+  v10 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+  v10 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+  v10 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+}
+$h = {
+  v10 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+  v10 o1 c+16 r8. o1 c+16 r2 r8 o1 c+16
+}
+$b = {
+  v10 o1 c+16 r8 v9 o1 c+16 o1 c+16 r16 o1 c+16 r2 r16
+  v10 o1 c+16 r8 v9 o1 c+16 r8 o1 c+16 r8. o1 c+16 o1 c+16 r4
+}
+$e = {
+  v10 o1 c+16 r8 v9 o1 c+16 o1 c+16 r16 o1 c+16 r2 r16
+  v10 o1 c+16 r8 v9 o1 c+16 r8 o1 c+16 r8. o1 c+16 o1 c+16 r4
+  v10 o1 c+16 r8 v9 o1 c+16 o1 c+16 r16 o1 c+16 r2 r16
+  v10 o1 c+16 r8 v9 o1 c+16 r8 o1 c+16 r8. o1 c+16 o1 c+16 r4
+  v10 o1 c+16 r8 v9 o1 c+16 o1 c+16 r16 o1 c+16 r2 r16
+  v10 o1 c+16 r2. r8.
+}
+$c = {
+  v10 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+  v10 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+  v10 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+  v10 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+  v10 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+  v10 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+}
+$d = {
+  v10 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+  v10 o1 c+16 r8. o1 c+16 r2 r8 o1 c+16
+  v10 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+  v10 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+  v10 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+  v10 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+  v10 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+  v10 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+  v10 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+  v10 o1 c+16 r2. r8.
+}
+r1
+r1
+r1
+@fade{0,0} @fade{15,4} v10 o1 c+16 r8. o1 c+16 r8. o1 c+16 r8. o1 c+16 r8.
+$a $f $g $h $b $e $c $d
+$a2 $f2 $g $h $b $e $c $d
+$a2 @fade{0,40} $f2 $g
+
+#ch Snare
+#role drums
+t150 @{fjSnare} @p{0}
+$a = {
+  r4 v8 o3 c16 r4. r16 o3 c16 r8.
+  r4 v8 o3 c16 r4. r16 o3 c16 r8.
+  r4 v8 o3 c16 r4. r16 o3 c16 r8.
+  r4 v8 o3 c16 r4. r16 o3 c16 r8.
+}
+$a2 = {
+  r1
+  r1
+  r1
+  r1
+}
+$f = {
+  r4 v8 o3 c16 r4. r16 o3 c16 r8.
+  r4 v8 o3 c16 r4. r16 o3 c16 r8.
+  r4 v8 o3 c16 r4. r16 o3 c16 r8.
+  r4 v8 o3 c16 r4. r16 v9 o3 c16 o3 c16 v10 o3 c16 v11 o3 c16
+  r4 v9 o3 c16 r4. r16 o3 c16 r8.
+  r4 v9 o3 c16 r4. r16 o3 c16 r8.
+}
+$f2 = {
+  r1
+  r1
+  r1
+  r2. v9 o3 c16 o3 c16 v10 o3 c16 v11 o3 c16
+  r1
+  r1
+}
+$g = {
+  r4 v9 o3 c16 r4. r16 o3 c16 r8.
+  r4 v9 o3 c16 r4. r16 o3 c16 r8.
+  r4 v9 o3 c16 r4. r16 o3 c16 r8.
+  r4 v9 o3 c16 r4. r16 o3 c16 r8.
+}
+$g2 = {
+  r1
+  r1
+  r1
+  r1
+}
+$h = {
+  r4 v9 o3 c16 r4. r16 o3 c16 r8.
+  r4 v9 o3 c16 r2 r8.
+}
+$h2 = {
+  r1
+  r1
+}
+$b = {
+  r1
+  r1
+}
+$e = {
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+}
+$c = {
+  r4 v9 o3 c16 r4. r16 o3 c16 r8.
+  r4 v9 o3 c16 r4. r16 o3 c16 r8.
+  r4 v9 o3 c16 r4. r16 o3 c16 r8.
+  r4 v9 o3 c16 r4. r16 o3 c16 r8.
+  r4 v9 o3 c16 r4. r16 o3 c16 r8.
+  r4 v9 o3 c16 r4. r16 o3 c16 r8.
+}
+$c2 = {
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+}
+$d = {
+  r4 v9 o3 c16 r4. r16 o3 c16 r8.
+  r4 v9 o3 c16 r2 r8.
+  r4 v10 o3 c16 r4. r16 o3 c16 r8.
+  r4 v10 o3 c16 r4. r16 o3 c16 r8.
+  r4 v10 o3 c16 r4. r16 o3 c16 r8.
+  r4 v10 o3 c16 r4. r16 o3 c16 r8.
+  r4 v10 o3 c16 r4. r16 o3 c16 r8.
+  r4 v10 o3 c16 r4. r16 o3 c16 r8.
+  r4 v10 o3 c16 r4. r16 o3 c16 r8.
+  v9 o3 c16 r2. r8.
+}
+$d2 = {
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+  v9 o3 c16 r2. r8.
+}
+r1
+r1
+r1
+@fade{0,0} @fade{15,4} r1
+$a $f $g $h $b $e $c $d
+$a2 $f2 $g2 $h2 $b $e $c2 $d2
+$a2 @fade{0,40} $f2 $g2
+
+#ch Hat
+#role drums
+t150 @{fjHat} @p{0.7} @fxchain{cut600}
+$a = {
+  v7 o4 g+16 v4 o4 g+16 o4 g+16 o4 g+16 v7 o4 g+16 v4 o4 g+16 o4 g+16 o4 g+16 v7 o4 g+16 v4 o4 g+16 o4 g+16 o4 g+16 v7 o4 g+16 v4 o4 g+16 o4 g+16 o4 g+16
+  v7 o4 g+16 v4 o4 g+16 o4 g+16 o4 g+16 v7 o4 g+16 v4 o4 g+16 o4 g+16 o4 g+16 v7 o4 g+16 v4 o4 g+16 o4 g+16 o4 g+16 v7 o4 g+16 v4 o4 g+16 o4 g+16 o4 g+16
+  v7 o4 g+16 v4 o4 g+16 o4 g+16 o4 g+16 v7 o4 g+16 v4 o4 g+16 o4 g+16 o4 g+16 v7 o4 g+16 v4 o4 g+16 o4 g+16 o4 g+16 v7 o4 g+16 v4 o4 g+16 o4 g+16 o4 g+16
+  v7 o4 g+16 v4 o4 g+16 o4 g+16 o4 g+16 v7 o4 g+16 v4 o4 g+16 o4 g+16 o4 g+16 v7 o4 g+16 v4 o4 g+16 o4 g+16 o4 g+16 v7 o4 g+16 v4 o4 g+16 o4 g+16 o4 g+16
+}
+$a2 = {
+  v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16
+  v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16
+  v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16
+  v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16
+}
+$f = {
+  v7 o4 g+16 v4 o4 g+16 o4 g+16 o4 g+16 v7 o4 g+16 v4 o4 g+16 o4 g+16 o4 g+16 v7 o4 g+16 v4 o4 g+16 o4 g+16 o4 g+16 v7 o4 g+16 v4 o4 g+16 o4 g+16 o4 g+16
+  v7 o4 g+16 v4 o4 g+16 o4 g+16 o4 g+16 v7 o4 g+16 v4 o4 g+16 o4 g+16 o4 g+16 v7 o4 g+16 v4 o4 g+16 o4 g+16 o4 g+16 v7 o4 g+16 v4 o4 g+16 o4 g+16 o4 g+16
+  v7 o4 g+16 v4 o4 g+16 o4 g+16 o4 g+16 v7 o4 g+16 v4 o4 g+16 o4 g+16 o4 g+16 v7 o4 g+16 v4 o4 g+16 o4 g+16 o4 g+16 v7 o4 g+16 v4 o4 g+16 o4 g+16 o4 g+16
+  v7 o4 g+16 v4 o4 g+16 o4 g+16 o4 g+16 v7 o4 g+16 v4 o4 g+16 o4 g+16 o4 g+16 v7 o4 g+16 v4 o4 g+16 o4 g+16 o4 g+16 r4
+  v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16
+  v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16
+}
+$f2 = {
+  v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16
+  v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16
+  v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16
+  v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 r4
+  v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16
+  v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16
+}
+$g = {
+  v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16
+  v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16
+  v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16
+  v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16
+}
+$h = {
+  v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16
+  v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 r2
+}
+$b = {
+  r8 v5 o4 g+16 r4 o4 g+16 r8 o4 g+16 o4 g+16 v7 o4 g+16 r16 v5 o4 g+16 o4 g+16
+  r8 v5 o4 g+16 r16 v7 o4 g+16 r8 v5 o4 g+16 v7 o4 g+16 r4 v5 o4 g+16 o4 g+16 o4 g+16
+}
+$e = {
+  r8 v5 o4 g+16 r4 o4 g+16 r8 o4 g+16 o4 g+16 v7 o4 g+16 r16 v5 o4 g+16 o4 g+16
+  r8 v5 o4 g+16 r16 v7 o4 g+16 r8 v5 o4 g+16 v7 o4 g+16 r4 v5 o4 g+16 o4 g+16 o4 g+16
+  r8 v5 o4 g+16 r4 o4 g+16 r8 o4 g+16 o4 g+16 v7 o4 g+16 r16 v5 o4 g+16 o4 g+16
+  r8 v5 o4 g+16 r16 v7 o4 g+16 r8 v5 o4 g+16 v7 o4 g+16 r4 v5 o4 g+16 o4 g+16 o4 g+16
+  r8 v5 o4 g+16 r4 o4 g+16 r8 o4 g+16 o4 g+16 v7 o4 g+16 r16 v5 o4 g+16 o4 g+16
+  r1
+}
+$c = {
+  v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16
+  v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16
+  v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16
+  v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16
+  v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16
+  v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16
+}
+$d = {
+  v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16
+  v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 r2
+  v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16
+  v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16
+  v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16
+  v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16
+  v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16
+  v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16
+  v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16
+  r1
+}
+r1
+r1
+r1
+@fade{0,0} @fade{11.5,4} v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16 v8 o4 g+16 v5 o4 g+16 o4 g+16 o4 g+16
+$a $f $g $h $b $e $c $d
+$a2 $f2 $g $h $b $e $c $d
+$a2 @fade{0,40} $f2 $g
+
+#ch Clap
+#role drums
+t150 @{fjClap} @p{-0.6} @fxchain{cut250}
+$a = {
+  r1
+  r1
+  r1
+  r1
+}
+$a2 = {
+  r4 v11 o4 c16 r4. r16 o4 c16 r8.
+  r4 v11 o4 c16 r4. r16 o4 c16 r8.
+  r4 v11 o4 c16 r4. r16 o4 c16 r8.
+  r4 v11 o4 c16 r4. r16 o4 c16 r8.
+}
+$f = {
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+}
+$f2 = {
+  r4 v11 o4 c16 r4. r16 o4 c16 r8.
+  r4 v11 o4 c16 r4. r16 o4 c16 r8.
+  r4 v11 o4 c16 r4. r16 o4 c16 r8.
+  r4 v11 o4 c16 r2 r8.
+  r4 v11 o4 c16 r4. r16 o4 c16 r8.
+  r4 v11 o4 c16 r4. r16 o4 c16 r8.
+}
+$g = {
+  r1
+  r1
+  r1
+  r1
+}
+$g2 = {
+  r4 v11 o4 c16 r4. r16 o4 c16 r8.
+  r4 v11 o4 c16 r4. r16 o4 c16 r8.
+  r4 v11 o4 c16 r4. r16 o4 c16 r8.
+  r4 v11 o4 c16 r4. r16 o4 c16 r8.
+}
+$h = {
+  r1
+  r1
+}
+$h2 = {
+  r4 v11 o4 c16 r4. r16 o4 c16 r8.
+  r4 v11 o4 c16 r2 r8.
+}
+$b = {
+  r2 v10 o4 c16 r4. r16
+  r2. v10 o4 c16 r8.
+}
+$b2 = {
+  r2 v11 o4 c16 r4. r16
+  r2. v11 o4 c16 r8.
+}
+$e = {
+  r2 v10 o4 c16 r4. r16
+  r2. v10 o4 c16 r8.
+  r2 v10 o4 c16 r4. r16
+  r2. v10 o4 c16 r8.
+  r2 v10 o4 c16 r4. r16
+  r1
+}
+$e2 = {
+  r2 v11 o4 c16 r4. r16
+  r2. v11 o4 c16 r8.
+  r2 v11 o4 c16 r4. r16
+  r2. v11 o4 c16 r8.
+  r2 v11 o4 c16 r4. r16
+  r1
+}
+$c = {
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+}
+$c2 = {
+  r4 v11 o4 c16 r4. r16 o4 c16 r8.
+  r4 v11 o4 c16 r4. r16 o4 c16 r8.
+  r4 v11 o4 c16 r4. r16 o4 c16 r8.
+  r4 v11 o4 c16 r4. r16 o4 c16 r8.
+  r4 v11 o4 c16 r4. r16 o4 c16 r8.
+  r4 v11 o4 c16 r4. r16 o4 c16 r8.
+}
+$d = {
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+}
+$d2 = {
+  r4 v11 o4 c16 r4. r16 o4 c16 r8.
+  r4 v11 o4 c16 r2 r8.
+  r4 v11 o4 c16 r4. r16 o4 c16 r8.
+  r4 v11 o4 c16 r4. r16 o4 c16 r8.
+  r4 v11 o4 c16 r4. r16 o4 c16 r8.
+  r4 v11 o4 c16 r4. r16 o4 c16 r8.
+  r4 v11 o4 c16 r4. r16 o4 c16 r8.
+  r4 v11 o4 c16 r4. r16 o4 c16 r8.
+  r4 v11 o4 c16 r4. r16 o4 c16 r8.
+  r1
+}
+r1
+r1
+r1
+@fade{0,0} @fade{15,4} r1
+$a $f $g $h $b $e $c $d
+$a2 $f2 $g2 $h2 $b2 $e2 $c2 $d2
+$a2 @fade{0,40} $f2 $g2
+
+#ch Toms
+#role drums
+t150 @p{0}
+$a = {
+  r1
+  r1
+  r1
+  r1
+}
+$f = {
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+}
+$g = {
+  r1
+  r1
+  r1
+  r1
+}
+$h = {
+  r1
+  r2 @{fj_hiTom} @p{-0.9} v15 o3 c16 o3 c16 o3 c16 @{fj_midTom} @p{0} o2 g+16 o2 g+16 o2 g+16 @{fj_lowTom} @p{0.9} o2 f16 r16
+}
+$b = {
+  r1
+  r1
+}
+$e = {
+  r1
+  r1
+  r1
+  r1
+  r1
+  r8 @{fj_hiTom} @p{-0.9} v15 o3 c16 r16 o3 c16 r16 o3 c16 r8. @{fj_midTom} @p{0} o2 g+16 r16 o2 g+16 r16 @{fj_lowTom} @p{0.9} o2 f16 o2 f16
+}
+$c = {
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+}
+$d = {
+  r1
+  r2 @{fj_hiTom} @p{-0.9} v15 o3 c16 o3 c16 o3 c16 @{fj_midTom} @p{0} o2 g+16 o2 g+16 o2 g+16 @{fj_lowTom} @p{0.9} o2 f16 r16
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+  r4 @{fj_hiTom} @p{-0.9} v15 o3 c16 o3 c16 o3 c16 o3 c16 @{fj_midTom} @p{0} o2 g+16 o2 g+16 o2 g+16 o2 g+16 @{fj_lowTom} @p{0.9} o2 f16 o2 f16 o2 f16 o2 f16
+}
+r1
+r1
+r1
+@fade{0,0} @fade{15,4} r1
+$a $f $g $h $b $e $c $d
+$a $f $g $h $b $e $c $d
+$a @fade{0,40} $f $g
+
+#ch PSGA
+t150 q8 v10 @e{flat} @{ayTone} @p{0} @fxchain{psgUp cut250 ymo}
+$a = {
+  r1
+  r1
+  r1
+  r1
+}
+$f = {
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+}
+$g = {
+  r1
+  r1
+  r1
+  r1
+}
+$h = {
+  r1
+  r1
+}
+$b = {
+  r1
+  r1
+}
+$b2 = {
+  @p{-0.8} o6 d+16 o6 f16 o6 g+16 o7 c16 o6 g+16 o6 f16 o6 d+16 o6 f16 o6 d+16 o6 f16 o6 g+16 o7 c16 o6 g+16 o6 f16 o6 d+16 o6 f16
+  @p{-0.8} o6 d+16 o6 f16 o6 g+16 o7 c16 o6 g+16 o6 f16 o6 d+16 o6 f16 o6 d+16 o6 f16 o6 g+16 o7 c16 o6 g+16 o6 f16 o6 d+16 o6 f16
+}
+$e = {
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+}
+$e2 = {
+  @p{-0.8} o6 d+16 o6 g16 o7 c16 o7 d+16 o7 c16 o6 g16 o6 d+16 o6 g16 o6 d+16 o6 g16 o7 c16 o7 d+16 o7 c16 o6 g16 o6 d+16 o6 g16
+  @p{-0.8} o6 d+16 o6 g16 o7 c16 o7 d+16 o7 c16 o6 g16 o6 d+16 o6 g16 o6 d+16 o6 g16 o7 c16 o7 d+16 o7 c16 o6 g16 o6 d+16 o6 g16
+  @p{-0.8} o6 d+16 o6 f16 o6 g+16 o7 c16 o6 g+16 o6 f16 o6 d+16 o6 f16 o6 d+16 o6 f16 o6 g+16 o7 c16 o6 g+16 o6 f16 o6 d+16 o6 f16
+  @p{-0.8} o6 d+16 o6 f16 o6 g+16 o7 c16 o6 g+16 o6 f16 o6 d+16 o6 f16 o6 d+16 o6 f16 o6 g+16 o7 c16 o6 g+16 o6 f16 o6 d+16 o6 f16
+  @p{-0.8} o6 d+16 o6 g16 o7 c16 o7 d+16 o7 c16 o6 g16 o6 d+16 o6 g16 o6 d+16 o6 g16 o7 c16 o7 d+16 o7 c16 o6 g16 o6 d+16 o6 g16
+  @p{-0.8} o6 d+16 o6 g16 o7 c16 o7 d+16 o7 c16 o6 g16 o6 d+16 o6 g16 o6 d16 o6 f16 o6 a+16 o7 d16 o6 a+16 o6 f16 o6 d16 o6 f16
+}
+$c = {
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+}
+$c2 = {
+  @p{-0.8} o7 d+16 o7 g16 o7 a+16 o8 d+16 o7 a+16 o7 g16 o7 d+16 o7 g16 o7 d+16 o7 g16 o7 a+16 o8 d+16 o7 a+16 o7 g16 o7 d+16 o7 g16
+  @p{-0.8} o7 d16 o7 d+16 o7 g16 o7 a+16 o7 g16 o7 d+16 o7 d16 o7 d+16 o7 d16 o7 d+16 o7 g16 o7 a+16 o7 g16 o7 d+16 o7 d16 o7 d+16
+  @p{-0.8} o7 d16 o7 f16 o7 g+16 o7 a+16 o7 g+16 o7 f16 o7 d16 o7 f16 o7 d16 o7 f16 o7 g+16 o7 a+16 o7 g+16 o7 f16 o7 d16 o7 f16
+  @p{-0.8} o7 d16 o7 f16 o7 a+16 o8 d16 o7 a+16 o7 f16 o7 d16 o7 f16 o7 d16 o7 f16 o7 a+16 o8 d16 o7 a+16 o7 f16 o7 d16 o7 f16
+  @p{-0.8} o7 c16 o7 d+16 o7 g16 o8 c16 o7 g16 o7 d+16 o7 c16 o7 d+16 o7 c16 o7 d+16 o7 g16 o8 c16 o7 g16 o7 d+16 o7 c16 o7 d+16
+  @p{-0.8} o7 c16 o7 d+16 o7 g16 o8 c16 o7 g16 o7 d+16 o7 c16 o7 d+16 o7 c16 o7 d+16 o7 g16 o8 c16 o7 g16 o7 d+16 o7 c16 o7 d+16
+}
+$d = {
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+}
+$d2 = {
+  @p{-0.8} o7 c16 o7 d+16 o7 g+16 o8 c16 o7 g+16 o7 d+16 o7 c16 o7 d+16 o7 c16 o7 d+16 o7 g+16 o8 c16 o7 g+16 o7 d+16 o7 c16 o7 d+16
+  @p{-0.8} o7 c16 o7 d+16 o7 g16 o8 c16 o7 g16 o7 d+16 o7 c16 o7 d+16 o7 d16 o7 f16 o7 a+16 o8 d16 o7 a+16 o7 f16 o7 d16 o7 f16
+  @p{-0.8} o7 c16 o7 e16 o7 g16 o8 c16 o7 g16 o7 e16 o7 c16 o7 e16 o7 c16 o7 e16 o7 g16 o8 c16 o7 g16 o7 e16 o7 c16 o7 e16
+  @p{-0.8} o7 c16 o7 e16 o7 g16 o7 b16 o7 g16 o7 e16 o7 c16 o7 e16 o7 c16 o7 e16 o7 g16 o7 b16 o7 g16 o7 e16 o7 c16 o7 e16
+  @p{-0.8} o7 d16 o7 f16 o7 g16 o7 b16 o7 g16 o7 f16 o7 d16 o7 f16 o7 d16 o7 f16 o7 g16 o7 b16 o7 g16 o7 f16 o7 d16 o7 f16
+  @p{-0.8} o7 d16 o7 g16 o7 b16 o8 d16 o7 b16 o7 g16 o7 d16 o7 g16 o7 d16 o7 g16 o7 b16 o8 d16 o7 b16 o7 g16 o7 d16 o7 g16
+  @p{-0.8} o7 c16 o7 e16 o7 a16 o8 c16 o7 a16 o7 e16 o7 c16 o7 e16 o7 c16 o7 e16 o7 a16 o8 c16 o7 a16 o7 e16 o7 c16 o7 e16
+  @p{-0.8} o7 c16 o7 e16 o7 a16 o8 c16 o7 a16 o7 e16 o7 c16 o7 e16 o7 c16 o7 e16 o7 a16 o8 c16 o7 a16 o7 e16 o7 c16 o7 e16
+  @p{-0.8} o7 c16 o7 f16 o7 a16 o8 c16 o7 a16 o7 f16 o7 c16 o7 f16 o7 c16 o7 f16 o7 a16 o8 c16 o7 a16 o7 f16 o7 c16 o7 f16
+  @p{-0.8} o7 c16 o7 e16 o7 a16 o8 c16 o7 a16 o7 e16 o7 c16 o7 e16 o7 d16 o7 g16 o7 b16 o8 d16 o7 b16 o7 g16 o7 d16 o7 g16
+}
+@{vgmVol1}
+v15
+o5 e3&e8&e32
+@{vgmVol2}
+o4 b3&b24
+@{vgmVol3}
+o5 e8
+@{vgmVol3}
+o5 c+6&c+48
+@{vgmVol4}
+o4 b16
+@{vgmVol3}
+o5 c+2
+r4
+@{vgmVol5}
+o5 f+2
+@{vgmVol2}
+o5 d3&d24&d96
+@{vgmVol3}
+o5 f+12&f+32
+@{vgmVol3}
+o5 g+1&g+96
+@fx{psgUp @gainA 0}
+@{fjPsgArp} v13
+$a $f $g $h $b $e $c $d
+$a $f $g $h $b2 $e2 $c2 $d2
+$a @fade{0,40} $f $g
+
+#ch PSGB
+t150 q8 v10 @e{flat} @{ayTone} @p{-1} @fxchain{psgUp cut250}
+$a = {
+  r1
+  r1
+  r1
+  r1
+}
+$a2 = {
+  @fade{3,0} @fade{15,64} r8 o5 c8 r8 o5 c8 r8 o5 c8 r8 o5 c8
+  r8 o4 b8 r8 o4 b8 r8 o4 b8 r8 o4 b8
+  r8 o5 c8 r8 o5 c8 r8 o5 c8 r8 o5 c8
+  r8 o4 b8 r8 o4 b8 r8 o4 b8 r8 o4 b8
+}
+$f = {
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+}
+$f2 = {
+  r8 o5 c8 r8 o5 c8 r8 o5 c8 r8 o5 c8
+  r8 o4 b8 r8 o4 b8 r8 o4 b8 r8 o4 b8
+  r8 o5 c8 r8 o5 c8 r8 o4 b8 r8 o4 b8
+  r8 o5 c8 r8 o5 c8 r8 o4 b8 r8 o4 b8
+  r8 o5 c8 r8 o5 c8 r8 o5 c8 r8 o5 c8
+  r8 o4 b8 r8 o4 b8 r8 o4 b8 r8 o4 b8
+}
+$g = {
+  r1
+  r1
+  r1
+  r1
+}
+$g2 = {
+  r8 o5 c8 r8 o5 c8 r8 o5 c8 r8 o5 c8
+  r8 o4 b8 r8 o4 b8 r8 o4 b8 r8 o4 b8
+  r8 o5 c8 r8 o5 c8 r8 o5 c8 r8 o5 c8
+  r8 o4 b8 r8 o4 b8 r8 o4 b8 r8 o4 b8
+}
+$h = {
+  r1
+  r1
+}
+$h2 = {
+  r8 o5 c8 r8 o5 c8 r8 o4 b8 r8 o4 b8
+  r8 o5 c8 r8 o5 c8 r8 o4 b8 r8 o4 b8
+}
+$b = {
+  r1
+  r1
+}
+$e = {
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+}
+$c = {
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+}
+$d = {
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+}
+@{vgmVol6}
+v15
+o4 a3&a8&a32
+@{vgmVol7}
+o4 e2
+@{vgmVol8}
+o4 f+6&f+48
+@{vgmVol8}
+o4 e16
+@{vgmVol8}
+o4 f+2
+r4
+@{vgmVol9}
+o4 b2
+@{vgmVol7}
+o4 g+2
+@{vgmVol8}
+o4 e1&e96
+@fx{psgUp @gainA 0}
+@{fjPsgHit} v15
+$a $f $g $h $b $e $c $d
+$a2 $f2 $g2 $h2 $b $e $c $d
+$a @fade{0,40} $f $g
+
+#ch PSGC
+t150 q8 v10 @e{flat} @{ayTone} @p{1} @fxchain{psgUp cut250}
+$a = {
+  r1
+  r1
+  r1
+  r1
+}
+$a2 = {
+  @fade{3,0} @fade{15,64} r8 o5 e8 r8 o5 e8 r8 o5 e8 r8 o5 e8
+  r8 o5 e8 r8 o5 e8 r8 o5 e8 r8 o5 e8
+  r8 o5 e8 r8 o5 e8 r8 o5 e8 r8 o5 e8
+  r8 o5 d8 r8 o5 d8 r8 o5 d8 r8 o5 d8
+}
+$f = {
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+}
+$f2 = {
+  r8 o5 e8 r8 o5 e8 r8 o5 e8 r8 o5 e8
+  r8 o5 e8 r8 o5 e8 r8 o5 e8 r8 o5 e8
+  r8 o5 f8 r8 o5 f8 r8 o5 e8 r8 o5 e8
+  r8 o5 f8 r8 o5 f8 r8 o5 d8 r8 o5 d8
+  r8 o5 e8 r8 o5 e8 r8 o5 e8 r8 o5 e8
+  r8 o5 e8 r8 o5 e8 r8 o5 e8 r8 o5 e8
+}
+$g = {
+  r1
+  r1
+  r1
+  r1
+}
+$g2 = {
+  r8 o5 e8 r8 o5 e8 r8 o5 e8 r8 o5 e8
+  r8 o5 d8 r8 o5 d8 r8 o5 d8 r8 o5 d8
+  r8 o5 e8 r8 o5 e8 r8 o5 e8 r8 o5 e8
+  r8 o5 e8 r8 o5 e8 r8 o5 e8 r8 o5 e8
+}
+$h = {
+  r1
+  r1
+}
+$h2 = {
+  r8 o5 f8 r8 o5 f8 r8 o5 e8 r8 o5 e8
+  r8 o5 f8 r8 o5 f8 r8 o5 d8 r8 o5 d8
+}
+$b = {
+  r1
+  r1
+}
+$e = {
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+}
+$c = {
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+}
+$d = {
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+  r1
+}
+@{vgmVol10}
+v15
+o3 a12&a32
+@{vgmVol11}
+o3 e8
+@{vgmVol11}
+o3 a8
+@{vgmVol11}
+o3 e8
+@{vgmVol11}
+o3 a8
+@{vgmVol11}
+o3 e8
+@{vgmVol11}
+o3 a8
+@{vgmVol11}
+o3 e8
+@{vgmVol11}
+o3 f+8
+@{vgmVol11}
+o3 d8
+@{vgmVol11}
+o3 f+8
+@{vgmVol11}
+o3 d8
+@{vgmVol11}
+o3 f+8&f+96
+@{vgmVol11}
+o3 d12&d32
+@{vgmVol11}
+o3 f+8
+@{vgmVol11}
+o3 d8
+@{vgmVol11}
+o3 b8
+@{vgmVol11}
+o3 f+8&f+96
+@{vgmVol11}
+o3 b12&b32
+@{vgmVol11}
+o3 f+8
+@{vgmVol11}
+o3 b8
+@{vgmVol11}
+o3 f+8
+@{vgmVol11}
+o3 b8&b96
+@{vgmVol11}
+o3 f+12&f+32
+@{vgmVol11}
+o4 c8
+@{vgmVol11}
+o3 g+8
+@{vgmVol11}
+o4 c8&c96
+@{vgmVol11}
+o3 g+8
+@{vgmVol11}
+o4 c2
+@fx{psgUp @gainA 0}
+@{fjPsgHit} v15
+$a $f $g $h $b $e $c $d
+$a2 $f2 $g2 $h2 $b $e $c $d
+$a @fade{0,40} $f $g

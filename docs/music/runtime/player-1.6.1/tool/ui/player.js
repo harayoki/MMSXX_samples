@@ -913,6 +913,10 @@ export function mountPlayer(root, opts = {}) {
   // 止めているあいだの頭出し。エンジンは鳴っていないと跳べないので、
   // どこから鳴らすかだけ覚えておいて、Play のときに渡す(2026-09-15)
   let from = 0;
+  // 焼いている最中。Play を押してから鳴りはじめるまでのあいだ、押すところを止める。
+  // 焼く音色のある曲は、押してから鳴るまでに間がある。そのあいだ押せるままだと、
+  // 何度も押されて焼き直しが積まれる(2026-12-07)
+  let preparing = false;
   let mml = opts.mml ?? '';
   // 読み終えた中間データ。あれば MML の字より先に使う
   let data = opts.data ?? null;
@@ -1619,10 +1623,12 @@ export function mountPlayer(root, opts = {}) {
   function draw() {
     const s = audio.bgmState;
     const on = !!(s && s.name === NAME);
-    el.play.textContent = (on && !s.paused) ? 'Pause' : 'Play';
+    el.play.textContent = preparing ? 'Baking' : (on && !s.paused) ? 'Pause' : 'Play';
     // 直すところがある曲は押させない。押しても鳴らないので、
-    // 押せるままにしておくと壊れているように見える
-    el.play.disabled = !audio.bgmActive(NAME);
+    // 押せるままにしておくと壊れているように見える。
+    // 焼いているあいだも押させない(`preparing`)
+    el.play.disabled = preparing || !audio.bgmActive(NAME);
+    el.stop.disabled = preparing;
     // 外から `audio` へ直に言われていても、ここで追いつく。
     // 入 / 切は字ではなく地の反転で出す。チャンネルのボタンと同じ見た目に
     // して、押せば入 / 切だと一目で分かるようにした(2026-09-15)
@@ -1719,11 +1725,22 @@ export function mountPlayer(root, opts = {}) {
 
   /** 鳴らしはじめる。止めてあるだけなら続きから */
   async function play() {
+    if (preparing) return;
     dropWAV();
     await audio.unlock();
     const s = audio.bgmState;
     if (s && s.name === NAME && s.paused) { audio.resumeBGM(); draw(); return; }
     if (!audio.bgmActive(NAME) && !read()) return;
+    // 焼く音色があれば、焼き終わるまで待つ。待っているあいだは押させない。
+    // `startBGM()` は焼けていなくてもすぐ返るので、ここで待たないと
+    // 鳴りはじめる時刻が画面から分からない(2026-12-07)
+    preparing = true;
+    draw();
+    try {
+      await audio.prepareBGM(NAME);
+    } finally {
+      preparing = false;
+    }
     // 黙らせてあるものも、くり返すかどうかも、エンジンが覚えている
     audio.startBGM(NAME, { restart: true });
     // 止めているあいだに動かした頭出しは、鳴らしはじめてから渡す
@@ -2113,11 +2130,14 @@ export function mountPlayer(root, opts = {}) {
 
 
   el.play.addEventListener('click', () => {
+    // 押せないようにしてあっても、間に合わずに届くことがある
+    if (preparing) return;
     const s = audio.bgmState;
     if (s && s.name === NAME && !s.paused) { audio.pauseBGM(); draw(); return; }
     play();
   });
   el.stop.addEventListener('click', () => {
+    if (preparing) return;
     audio.stopBGM(); from = 0; clearTexts(); lastPos = 0; draw();
   });
   /** 秒に直す。`1:23` でも `83.5` でも受ける */
